@@ -1,25 +1,16 @@
-<!doctype html>
-<html lang="es">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Iniciar sesion | Mi Musica</title>
-    <link rel="stylesheet" href="css/estilos.css">
-</head>
-<body class="login-page">
-    <main class="login-panel">
+<section class="login-page">
+    <div class="login-panel">
         <p class="eyebrow">BIBLIOTECA PERSONAL</p>
         <h1>Mi Musica</h1>
         <p class="muted">Entra para organizar tus playlists.</p>
-        {{ERROR_BLOCK}}
+        {{ERROR}}
         <form method="post" class="form-stack">
-            <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}">
+            <input type="hidden" name="csrf_token" value="{{TOKEN}}">
             <label for="username">Usuario</label>
-            <input id="username" name="username" autocomplete="username" required maxlength="80">
+            <input id="username" name="usuario" autocomplete="username" required maxlength="80">
             <label for="password">Contrasena</label>
-            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <input id="password" name="contrasena" type="password" autocomplete="current-password" required>
             <button type="submit" class="button button-primary">Iniciar sesion</button>
         </form>
-    </main>
-</body>
-</html>
+    </div>
+</section>

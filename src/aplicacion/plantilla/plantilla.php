@@ -1,32 +1,36 @@
 <?php
-declare(strict_types=1);
-
-function render_view(string $filename, array $values = []): string
+function cargar_plantilla($nombreArchivo, $datos = [])
 {
-    $path = RUTABASE . '/html/' . $filename;
-    $template = file_get_contents($path);
+    $ruta = RUTABASE . '/html/' . $nombreArchivo;
+    $plantilla = file_get_contents($ruta);
 
-    if ($template === false) {
-        throw new RuntimeException('No se pudo leer la plantilla: ' . $filename);
+    if ($plantilla === false) {
+        return '';
     }
 
-    return strtr($template, $values);
+    foreach ($datos as $buscar => $reemplazar) {
+        $plantilla = str_replace($buscar, $reemplazar, $plantilla);
+    }
+
+    return $plantilla;
 }
 
-function paginaError(string $mensaje): void
+function paginaError($mensaje)
 {
-    http_response_code(404);
+    header("HTTP/1.0 404 $mensaje");
     inicioCabecera('PRACTICA');
     finCabecera();
     inicioCuerpo('ERROR');
-    echo '<br>' . PHP_EOL;
-    echo htmlspecialchars($mensaje, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-    echo '<br><br><br>' . PHP_EOL;
-    echo '<a href="/index.php">Ir a la pagina principal</a>' . PHP_EOL;
+    echo "<br />\n";
+    echo htmlspecialchars($mensaje, ENT_QUOTES, 'UTF-8');
+    echo "<br />\n";
+    echo "<br />\n";
+    echo "<br />\n";
+    echo "<a href='/index.php'>Ir a la pagina principal</a>\n";
     finCuerpo();
 }
 
-function inicioCabecera($titulo): void
+function inicioCabecera($titulo)
 {
     ?>
     <!DOCTYPE html>
@@ -34,36 +38,35 @@ function inicioCabecera($titulo): void
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-        <title><?= htmlspecialchars((string) $titulo, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></title>
-        <meta name="description" content="Gestor de playlists musicales">
-        <meta name="author" content="Proyecto de musica">
+        <title><?php echo htmlspecialchars($titulo, ENT_QUOTES, 'UTF-8'); ?></title>
+        <meta name="description" content="">
+        <meta name="author" content="Administrador">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" type="text/css" href="/css/estilos.css">
     <?php
 }
 
-function finCabecera(): void
+function finCabecera()
 {
     ?>
     </head>
     <?php
 }
 
-function inicioCuerpo($cabecera, array $barraUbi = []): void
+function inicioCuerpo($cabecera, $barraUbi = [])
 {
-    global $acceso;
     ?>
     <body>
         <div id="documento">
             <header>
-                <span id="logo"><a href="/index.php">Mi Musica</a></span>
-                <span id="titulo"><?= htmlspecialchars((string) $cabecera, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></span>
+                <span id="logo"><a href="/"><strong>Mi Musica</strong></a></span>
+                <span id="titulo"><?php echo htmlspecialchars($cabecera, ENT_QUOTES, 'UTF-8'); ?></span>
             </header>
             <div id="barraLogin">
                 <?php if (isset($_SESSION['username'])): ?>
-                    Hola, <?= htmlspecialchars((string) $_SESSION['username'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
+                    <?php echo 'Hola, ' . htmlspecialchars($_SESSION['username'], ENT_QUOTES, 'UTF-8'); ?>
                     <form method="post" action="/logout.php">
-                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($acceso->obtenerTokenCsrf(), ENT_QUOTES, 'UTF-8') ?>">
+                        <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(crear_token(), ENT_QUOTES, 'UTF-8'); ?>">
                         <button type="submit">Cerrar sesion</button>
                     </form>
                 <?php endif; ?>
@@ -87,10 +90,10 @@ function inicioCuerpo($cabecera, array $barraUbi = []): void
                         echo ' &gt;&gt; ';
                     }
 
-                    $texto = htmlspecialchars((string) $elemento['TEXTO'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+                    $texto = htmlspecialchars($elemento['TEXTO'], ENT_QUOTES, 'UTF-8');
                     $enlace = $elemento['ENLACE'] ?? '';
-                    if (is_string($enlace) && $enlace !== '') {
-                        echo '<a href="' . htmlspecialchars($enlace, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '">' . $texto . '</a>';
+                    if ($enlace !== '') {
+                        echo '<a href="' . htmlspecialchars($enlace, ENT_QUOTES, 'UTF-8') . '">' . $texto . '</a>';
                     } else {
                         echo $texto;
                     }
@@ -99,14 +102,14 @@ function inicioCuerpo($cabecera, array $barraUbi = []): void
                 }
                 ?>
             </div>
-            <main>
+            <div>
     <?php
 }
 
-function finCuerpo(): void
+function finCuerpo()
 {
     ?>
-            </main>
+            </div>
             <footer>
                 <hr width="90%">
                 <div>&copy; Proyecto de musica</div>

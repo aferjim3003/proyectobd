@@ -1,6 +1,4 @@
 <?php
-declare(strict_types=1);
-
 require_once __DIR__ . '/cabecera.php';
 
 if (isset($_SESSION['user_id'])) {
@@ -11,19 +9,19 @@ if (isset($_SESSION['user_id'])) {
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    verify_csrf();
-    $username = trim((string) ($_POST['username'] ?? ''));
-    $password = (string) ($_POST['password'] ?? '');
+    comprobar_token();
+    $usuario = trim($_POST['usuario'] ?? '');
+    $contrasena = $_POST['contrasena'] ?? '';
 
     try {
-        $statement = db()->prepare('SELECT id, username, password_hash FROM users WHERE username = :username');
-        $statement->execute(['username' => $username]);
-        $user = $statement->fetch();
+        $consulta = db()->prepare('SELECT id, username, password_hash FROM users WHERE username = :username');
+        $consulta->execute(['username' => $usuario]);
+        $usuarioEncontrado = $consulta->fetch();
 
-        if ($user && password_verify($password, $user['password_hash'])) {
+        if ($usuarioEncontrado && password_verify($contrasena, $usuarioEncontrado['password_hash'])) {
             session_regenerate_id(true);
-            $_SESSION['user_id'] = (int) $user['id'];
-            $_SESSION['username'] = $user['username'];
+            $_SESSION['user_id'] = (int) $usuarioEncontrado['id'];
+            $_SESSION['username'] = $usuarioEncontrado['username'];
             header('Location: playlists.php');
             exit;
         }
@@ -34,7 +32,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-echo render_view('inicio_sesion.html', [
-    '{{CSRF_TOKEN}}' => e(csrf_token()),
-    '{{ERROR_BLOCK}}' => $error === '' ? '' : '<p class="alert" role="alert">' . e($error) . '</p>',
+$barra = [
+    ['TEXTO' => 'Inicio', 'ENLACE' => '/index.php'],
+    ['TEXTO' => 'Iniciar sesion'],
+];
+
+inicioCabecera('Mi Musica');
+finCabecera();
+inicioCuerpo('Iniciar sesion', $barra);
+echo cargar_plantilla('inicio_sesion.html', [
+    '{{TOKEN}}' => escapar(crear_token()),
+    '{{ERROR}}' => $error === '' ? '' : '<p class="alert" role="alert">' . escapar($error) . '</p>',
 ]);
+finCuerpo();

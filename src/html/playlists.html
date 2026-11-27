@@ -1,39 +1,18 @@
-<!doctype html>
-<html lang="es">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Mis playlists | Mi Musica</title>
-    <link rel="stylesheet" href="css/estilos.css">
-</head>
-<body>
-    <header class="topbar">
-        <a class="brand" href="playlists.php">Mi Musica</a>
-        <div class="account">
-            <span>Hola, {{USERNAME}}</span>
-            <form method="post" action="logout.php">
-                <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}">
-                <button type="submit" class="button button-quiet">Cerrar sesion</button>
-            </form>
+<section class="content">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">TU ESPACIO</p>
+            <h1>Mis playlists</h1>
         </div>
-    </header>
-    <main class="content">
-        <section class="page-heading">
-            <div>
-                <p class="eyebrow">TU ESPACIO</p>
-                <h1>Mis playlists</h1>
-            </div>
-            <span class="count-label">{{PLAYLIST_COUNT}} listas</span>
-        </section>
-        {{FLASH_BLOCK}}
-        <form method="post" class="create-form">
-            <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}">
-            <input type="hidden" name="action" value="create">
-            <label class="visually-hidden" for="new-playlist">Nombre de la nueva playlist</label>
-            <input id="new-playlist" name="name" placeholder="Nombre de la playlist" maxlength="120" required>
-            <button type="submit" class="button button-primary">Crear playlist</button>
-        </form>
-        {{PLAYLIST_CONTENT}}
-    </main>
-</body>
-</html>
+        <span class="count-label">{{NUM_LISTAS}} listas</span>
+    </div>
+    {{MENSAJE}}
+    <form method="post" class="create-form">
+        <input type="hidden" name="csrf_token" value="{{TOKEN}}">
+        <input type="hidden" name="accion" value="crear">
+        <label class="visually-hidden" for="nueva-lista">Nombre de la nueva playlist</label>
+        <input id="nueva-lista" name="nombre" placeholder="Nombre de la playlist" maxlength="120" required>
+        <button type="submit" class="button button-primary">Crear playlist</button>
+    </form>
+    {{LISTAS}}
+</section>
