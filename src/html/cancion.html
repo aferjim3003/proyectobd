@@ -1,0 +1,13 @@
+<div class="song-row">
+    <div>
+        <strong>{{SONG_TITLE}}</strong>
+        <span>{{SONG_ARTIST}}</span>
+    </div>
+    <form method="post">
+        <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}">
+        <input type="hidden" name="action" value="remove_song">
+        <input type="hidden" name="playlist_id" value="{{PLAYLIST_ID}}">
+        <input type="hidden" name="song_id" value="{{SONG_ID}}">
+        <button type="submit" class="button button-quiet">Quitar</button>
+    </form>
+</div>

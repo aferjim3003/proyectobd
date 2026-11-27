@@ -1,0 +1,31 @@
+<article class="playlist">
+    <div class="playlist-heading">
+        <div>
+            <p class="eyebrow">PLAYLIST · {{SONG_COUNT}} CANCIONES</p>
+            <h2>{{PLAYLIST_NAME}}</h2>
+        </div>
+        <form method="post" class="rename-form">
+            <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}">
+            <input type="hidden" name="action" value="rename">
+            <input type="hidden" name="playlist_id" value="{{PLAYLIST_ID}}">
+            <label class="visually-hidden" for="rename-{{PLAYLIST_ID}}">Nuevo nombre</label>
+            <input id="rename-{{PLAYLIST_ID}}" name="name" value="{{PLAYLIST_NAME}}" maxlength="120" required>
+            <button type="submit" class="button button-secondary">Renombrar</button>
+        </form>
+    </div>
+    <div class="song-list">{{SONGS_HTML}}</div>
+    <form method="post" class="add-song-form">
+        <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}">
+        <input type="hidden" name="action" value="add_song">
+        <input type="hidden" name="playlist_id" value="{{PLAYLIST_ID}}">
+        <label class="visually-hidden" for="song-{{PLAYLIST_ID}}">Selecciona una cancion</label>
+        <select id="song-{{PLAYLIST_ID}}" name="song_id" required>{{SONG_OPTIONS}}</select>
+        <button type="submit" class="button button-secondary">Anadir cancion</button>
+    </form>
+    <form method="post" class="delete-form" onsubmit="return confirm('¿Eliminar esta playlist y sus canciones?');">
+        <input type="hidden" name="csrf_token" value="{{CSRF_TOKEN}}">
+        <input type="hidden" name="action" value="delete">
+        <input type="hidden" name="playlist_id" value="{{PLAYLIST_ID}}">
+        <button type="submit" class="button button-danger">Eliminar playlist</button>
+    </form>
+</article>
